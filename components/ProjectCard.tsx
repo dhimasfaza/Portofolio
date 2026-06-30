@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import ImageLightbox from "@/components/ImageLightbox";
 import {
   Code2,
   ExternalLink,
@@ -31,6 +33,7 @@ const statusTone: Record<
 
 export function ProjectCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   return (
     <Card className="group overflow-hidden border border-border-color/70 transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10">
@@ -125,17 +128,26 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="mt-8 space-y-6 border-t border-border-color pt-8">
 
           {/* Preview */}
-          <div className="overflow-hidden rounded-xl border border-dashed border-border-color bg-surface-light">
-            <div className="flex aspect-video flex-col items-center justify-center gap-3">
-              <LayoutDashboard
-                size={34}
-                className="text-primary"
-              />
-              <p className="text-sm text-muted">
-                Project Preview / Architecture Diagram
-              </p>
-            </div>
-          </div>
+{/* Preview */}
+<div
+  onClick={() => setPreviewOpen(true)}
+  className="cursor-pointer overflow-hidden rounded-xl border border-border-color bg-surface-light group"
+>
+  <div className="relative aspect-video">
+    <Image
+      src={project.architectureDiagram}
+      alt={project.title}
+      fill
+      className="object-cover transition duration-500 group-hover:scale-110"
+    />
+
+    <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-300 group-hover:bg-black/50">
+      <span className="rounded-lg border border-white/20 bg-black/70 px-4 py-2 text-sm font-medium text-white opacity-0 transition duration-300 group-hover:opacity-100">
+        Click to Preview
+      </span>
+    </div>
+  </div>
+</div>
 
           <DetailCard
             icon={Target}
@@ -168,6 +180,12 @@ export function ProjectCard({ project }: { project: Project }) {
           />
         </div>
       )}
+      <ImageLightbox
+  open={previewOpen}
+  image={project.architectureDiagram}
+  title={project.title}
+  onClose={() => setPreviewOpen(false)}
+/>
     </Card>
   );
 }

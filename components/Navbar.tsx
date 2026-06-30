@@ -46,7 +46,7 @@ export function Navbar() {
 
             <div className="leading-tight">
               <p className="text-sm font-bold tracking-wide">
-                YOUR_NAME
+                Dhimas Faza Wicaksana
               </p>
 
               <p className="text-[11px] text-muted">
